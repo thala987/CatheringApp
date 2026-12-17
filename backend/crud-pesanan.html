@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kelola Pesanan - CateringKu</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <link href="css/admin.css" rel="stylesheet" />
+</head>
+<body>
+  <aside class="sidebar">
+    <h2 class="logo">🍽️ CateringKu</h2>
+    <nav>
+      <a href="dashboard.html"><i class="fas fa-home me-2"></i>Dashboard</a>
+      <a href="crud-menu.html"><i class="fas fa-book-open me-2"></i>Kelola Menu</a>
+      <a href="crud-pesanan.html" class="active"><i class="fas fa-shopping-cart me-2"></i>Kelola Pesanan</a>
+      <a href="crud-pelanggan.html"><i class="fas fa-users me-2"></i>Kelola Pelanggan</a>
+      <a href="../frontend/login.html" class="logout"><i class="fas fa-sign-out-alt me-2"></i>Logout</a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <div class="topbar">
+      <h1>Kelola Pesanan</h1>
+    </div>
+
+    <div class="bg-white p-4 rounded shadow-sm">
+      <div class="d-flex justify-content-between mb-3">
+        <input type="text" id="searchPesanan" class="form-control w-50" placeholder="🔍 Cari nama pelanggan atau status..." />
+        <button class="btn btn-warning fw-bold" onclick="openForm()">+ Tambah Pesanan</button>
+      </div>
+
+      <table class="table table-bordered table-striped align-middle" id="tabelPesanan">
+        <thead class="table-dark">
+          <tr>
+            <th width="5%">#</th><th>Nama Pelanggan</th><th>Paket</th><th>Jumlah</th><th>Tanggal</th><th>Status</th><th width="15%">Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="pesananTable"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- MODAL FORM -->
+  <div class="modal fade" id="pesananModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header bg-warning">
+          <h5 class="modal-title fw-bold">Form Pesanan</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="pesananForm">
+            <input type="hidden" id="editIndex" />
+            <div class="mb-3">
+              <label class="form-label fw-bold">Nama Pelanggan</label>
+              <input type="text" id="namaPelanggan" class="form-control" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">Paket Catering</label>
+              <select id="paketPesanan" class="form-select">
+                <option>Nasi Box</option>
+                <option>Prasmanan</option>
+                <option>Snack Box</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">Jumlah Porsi</label>
+              <input type="number" id="jumlahPesanan" class="form-control" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">Tanggal Acara</label>
+              <input type="date" id="tanggalPesanan" class="form-control" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">Status</label>
+              <select id="statusPesanan" class="form-select">
+                <option>Pending</option>
+                <option>Proses</option>
+                <option>Selesai</option>
+              </select>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+          <button class="btn btn-primary" onclick="savePesanan()">Simpan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/admin.js"></script>
+  <script>
+    let pesananData = [
+      { nama: "Budi Santoso", paket: "Nasi Box", jumlah: 50, tanggal: "2025-01-10", status: "Selesai" },
+      { nama: "Sari Dewi", paket: "Prasmanan", jumlah: 100, tanggal: "2025-01-12", status: "Proses" },
+      { nama: "Andi Wijaya", paket: "Snack Box", jumlah: 30, tanggal: "2025-01-15", status: "Pending" },
+    ];
+    let pesananModal;
+
+    function getBadge(status) {
+      if (status === "Selesai") return '<span class="badge bg-success">Selesai</span>';
+      if (status === "Proses") return '<span class="badge bg-warning text-dark">Proses</span>';
+      return '<span class="badge bg-secondary">Pending</span>';
+    }
+
+    function renderPesanan() {
+      const tbody = document.getElementById("pesananTable");
+      tbody.innerHTML = "";
+      pesananData.forEach((p, i) => {
+        tbody.innerHTML += `
+          <tr>
+            <td>${i + 1}</td>
+            <td>${p.nama}</td>
+            <td>${p.paket}</td>
+            <td>${p.jumlah} porsi</td>
+            <td>${p.tanggal}</td>
+            <td>${getBadge(p.status)}</td>
+            <td>
+              <button class="btn btn-sm btn-primary" onclick="editPesanan(${i})"><i class="fas fa-edit"></i></button>
+              <button class="btn btn-sm btn-danger" onclick="deletePesanan(${i})"><i class="fas fa-trash"></i></button>
+            </td>
+          </tr>`;
+      });
+    }
+
+    function openForm() {
+      document.getElementById("pesananForm").reset();
+      document.getElementById("editIndex").value = "";
+      pesananModal.show();
+    }
+
+    function editPesanan(index) {
+      const p = pesananData[index];
+      document.getElementById("namaPelanggan").value = p.nama;
+      document.getElementById("paketPesanan").value = p.paket;
+      document.getElementById("jumlahPesanan").value = p.jumlah;
+      document.getElementById("tanggalPesanan").value = p.tanggal;
+      document.getElementById("statusPesanan").value = p.status;
+      document.getElementById("editIndex").value = index;
+      pesananModal.show();
+    }
+
+    function savePesanan() {
+      const nama = document.getElementById("namaPelanggan").value.trim();
+      const paket = document.getElementById("paketPesanan").value;
+      const jumlah = parseInt(document.getElementById("jumlahPesanan").value);
+      const tanggal = document.getElementById("tanggalPesanan").value;
+      const status = document.getElementById("statusPesanan").value;
+      const idx = document.getElementById("editIndex").value;
+
+      if (!nama || !jumlah || !tanggal) return alert("Lengkapi data!");
+
+      if (idx === "") {
+        pesananData.push({ nama, paket, jumlah, tanggal, status });
+      } else {
+        pesananData[idx] = { nama, paket, jumlah, tanggal, status };
+      }
+      renderPesanan();
+      pesananModal.hide();
+    }
+
+    function deletePesanan(index) {
+      if (confirmDelete("Hapus pesanan ini?")) {
+        pesananData.splice(index, 1);
+        renderPesanan();
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      pesananModal = new bootstrap.Modal(document.getElementById("pesananModal"));
+      renderPesanan();
+      setupSearch("searchPesanan", "tabelPesanan");
+    });
+  </script>
+</body>
+</html>

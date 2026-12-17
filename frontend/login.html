@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Admin - CateringKu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-gradient-to-br from-orange-500 to-red-600 min-h-screen flex items-center justify-center">
+  
+  <div class="bg-white p-10 rounded-2xl shadow-2xl w-full max-w-md mx-4">
+    <div class="text-center mb-8">
+      <span class="text-5xl">🍽️</span>
+      <h2 class="text-3xl font-bold text-gray-800 mt-4">Login Admin</h2>
+      <p class="text-gray-500 text-sm mt-2">Masuk untuk mengelola pesanan catering</p>
+    </div>
+
+    <form id="loginForm" class="space-y-5">
+      <div>
+        <label class="block font-medium mb-1 text-gray-700">Username</label>
+        <input type="text" id="username" class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-orange-400" placeholder="Masukkan username" required />
+      </div>
+      <div>
+        <label class="block font-medium mb-1 text-gray-700">Password</label>
+        <input type="password" id="password" class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-orange-400" placeholder="Masukkan password" required />
+      </div>
+      <button type="submit" class="w-full bg-orange-600 text-white py-3 rounded-lg font-bold hover:bg-orange-700 btn-primary">
+        Masuk ke Dashboard
+      </button>
+    </form>
+
+    <div id="error" class="hidden mt-5 text-red-600 bg-red-50 p-3 rounded-lg text-center text-sm font-medium border border-red-200"></div>
+
+    <p class="text-center text-sm text-gray-500 mt-6">
+      <a href="index.html" class="text-orange-600 hover:underline">← Kembali ke Beranda</a>
+    </p>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const user = document.getElementById("username").value;
+      const pass = document.getElementById("password").value;
+      const err = document.getElementById("error");
+
+      // Akun Hardcoded
+      if (user === "admin" && pass === "admin123") {
+        window.location.href = "../backend/dashboard.html";
+      } else {
+        err.innerHTML = "❌ Username atau password salah!<br><small class='text-gray-500'>(Gunakan: admin / admin123)</small>";
+        err.classList.remove("hidden");
+      }
+    });
+  </script>
+</body>
+</html>

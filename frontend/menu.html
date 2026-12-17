@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu Catering</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+  <nav class="bg-orange-600 text-white p-4 sticky top-0 z-50">
+    <div class="container mx-auto flex justify-between items-center">
+      <h1 class="text-2xl font-bold">🍽️ CateringKu</h1>
+      <ul class="hidden md:flex space-x-6 font-medium">
+        <li><a href="index.html" class="hover:text-yellow-300">Beranda</a></li>
+        <li><a href="menu.html" class="text-yellow-300 font-bold">Menu</a></li>
+        <li><a href="order.html" class="hover:text-yellow-300">Pesan</a></li>
+        <li><a href="login.html" class="hover:text-yellow-300">Login</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="container mx-auto py-12 px-4">
+    <h2 class="text-3xl font-bold text-center mb-8">Promosi & Menu Catering</h2>
+    <div class="grid md:grid-cols-3 gap-8">
+
+      <!-- Kartu Menu -->
+      <div class="bg-white rounded-xl shadow overflow-hidden hover:shadow-xl transition">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600" class="h-56 w-full object-cover" alt="Paket Nasi Box">
+        <div class="p-4">
+          <h3 class="text-xl font-bold">Paket Nasi Box</h3>
+          <p class="text-gray-600 text-sm mt-1">Nasi + lauk + sayur + buah. Cocok untuk rapat/kantor.</p>
+          <p class="text-orange-600 font-bold text-lg mt-3">Rp 25.000 / box</p>
+          <a href="order.html" class="mt-4 inline-block bg-orange-600 text-white px-4 py-2 rounded hover:bg-orange-700">Pesan</a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl shadow overflow-hidden hover:shadow-xl transition">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600" class="h-56 w-full object-cover" alt="Paket Prasmanan">
+        <div class="p-4">
+          <h3 class="text-xl font-bold">Paket Prasmanan</h3>
+          <p class="text-gray-600 text-sm mt-1">6 menu utama + dessert. Untuk acara 50–200 orang.</p>
+          <p class="text-orange-600 font-bold text-lg mt-3">Rp 75.000 / pax</p>
+          <a href="order.html" class="mt-4 inline-block bg-orange-600 text-white px-4 py-2 rounded hover:bg-orange-700">Pesan</a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl shadow overflow-hidden hover:shadow-xl transition">
+        <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=600" class="h-56 w-full object-cover" alt="Paket Snack">
+        <div class="p-4">
+          <h3 class="text-xl font-bold">Paket Snack Box</h3>
+          <p class="text-gray-600 text-sm mt-1">3 kue + air mineral. Untuk seminar & pelatihan.</p>
+          <p class="text-orange-600 font-bold text-lg mt-3">Rp 15.000 / box</p>
+          <a href="order.html" class="mt-4 inline-block bg-orange-600 text-white px-4 py-2 rounded hover:bg-orange-700">Pesan</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Video Promosi (Multimedia) -->
+    <div class="mt-16 text-center">
+      <h2 class="text-3xl font-bold mb-6">Video Promosi</h2>
+      <video controls class="mx-auto rounded-xl shadow-lg w-full max-w-3xl">
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4" />
+        Browser Anda tidak mendukung video tag.
+      </video>
+    </div>
+  </section>
+</body>
+</html>
