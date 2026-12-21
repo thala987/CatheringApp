@@ -149,11 +149,16 @@
 <script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
 <script src="js/admin.js"></script>
 <script>
-  let pesananData = [
+  const defaultPesanan = [
     { nama: "Budi Santoso", paket: "Nasi Box", jumlah: 50, tanggal: "2025-01-10", status: "Selesai" },
     { nama: "Sari Dewi", paket: "Prasmanan", jumlah: 100, tanggal: "2025-01-12", status: "Proses" },
     { nama: "Andi Wijaya", paket: "Snack Box", jumlah: 30, tanggal: "2025-01-15", status: "Pending" },
   ];
+  let pesananData = JSON.parse(localStorage.getItem("pesananData")) || defaultPesanan;
+
+  function syncPesanan() {
+    localStorage.setItem("pesananData", JSON.stringify(pesananData));
+  }
   const pesananModal = {
     show: () => $("#pesananModal").modal("show"),
     hide: () => $("#pesananModal").modal("hide")
@@ -217,6 +222,7 @@
     } else {
       pesananData[idx] = { nama, paket, jumlah, tanggal, status };
     }
+    syncPesanan();
     renderPesanan();
     pesananModal.hide();
   }
@@ -224,6 +230,7 @@
   function deletePesanan(index) {
     if (confirmDelete("Hapus pesanan ini?")) {
       pesananData.splice(index, 1);
+      syncPesanan();
       renderPesanan();
     }
   }

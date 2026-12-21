@@ -133,11 +133,16 @@
 <script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
 <script src="js/admin.js"></script>
 <script>
-  let pelangganData = [
+  const defaultPelanggan = [
     { nama: "Budi Santoso", wa: "081234567890", alamat: "Jl. Merdeka No. 10, Jakarta" },
     { nama: "Sari Dewi", wa: "082345678901", alamat: "Jl. Melati No. 5, Depok" },
     { nama: "Andi Wijaya", wa: "083456789012", alamat: "Jl. Mawar No. 8, Bogor" },
   ];
+  let pelangganData = JSON.parse(localStorage.getItem("pelangganData")) || defaultPelanggan;
+
+  function syncPelanggan() {
+    localStorage.setItem("pelangganData", JSON.stringify(pelangganData));
+  }
   const pelangganModal = {
     show: () => $("#pelangganModal").modal("show"),
     hide: () => $("#pelangganModal").modal("hide")
@@ -189,6 +194,7 @@
     } else {
       pelangganData[idx] = { nama, wa, alamat };
     }
+    syncPelanggan();
     renderPelanggan();
     pelangganModal.hide();
   }
@@ -196,6 +202,7 @@
   function deletePelanggan(index) {
     if (confirmDelete("Hapus data pelanggan ini?")) {
       pelangganData.splice(index, 1);
+      syncPelanggan();
       renderPelanggan();
     }
   }

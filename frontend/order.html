@@ -72,16 +72,42 @@
   </section>
 
   <script>
+    const defaultPesanan = [
+      { nama: "Budi Santoso", paket: "Nasi Box", jumlah: 50, tanggal: "2025-01-10", status: "Selesai" },
+      { nama: "Sari Dewi", paket: "Prasmanan", jumlah: 100, tanggal: "2025-01-12", status: "Proses" },
+      { nama: "Andi Wijaya", paket: "Snack Box", jumlah: 30, tanggal: "2025-01-15", status: "Pending" },
+    ];
+    const defaultPelanggan = [
+      { nama: "Budi Santoso", wa: "081234567890", alamat: "Jl. Merdeka No. 10, Jakarta" },
+      { nama: "Sari Dewi", wa: "082345678901", alamat: "Jl. Melati No. 5, Depok" },
+      { nama: "Andi Wijaya", wa: "083456789012", alamat: "Jl. Mawar No. 8, Bogor" },
+    ];
+
     document.getElementById("orderForm").addEventListener("submit", function(e) {
       e.preventDefault();
-      const nama = document.getElementById("nama").value;
+      const nama = document.getElementById("nama").value.trim();
+      const wa = document.getElementById("wa").value.trim();
       const paket = document.getElementById("paket").value;
-      const jumlah = document.getElementById("jumlah").value;
+      const jumlah = parseInt(document.getElementById("jumlah").value);
       const tanggal = document.getElementById("tanggal").value;
+      const alamat = document.getElementById("alamat").value.trim();
+
+      // Simpan ke data pesanan (localStorage)
+      const pesananList = JSON.parse(localStorage.getItem("pesananData")) || defaultPesanan;
+      pesananList.push({ nama, paket, jumlah, tanggal, status: "Pending" });
+      localStorage.setItem("pesananData", JSON.stringify(pesananList));
+
+      // Simpan ke data pelanggan jika belum ada (berdasarkan No. WhatsApp)
+      const pelangganList = JSON.parse(localStorage.getItem("pelangganData")) || defaultPelanggan;
+      const sudahAda = pelangganList.some(p => p.wa === wa);
+      if (!sudahAda) {
+        pelangganList.push({ nama, wa, alamat });
+        localStorage.setItem("pelangganData", JSON.stringify(pelangganList));
+      }
 
       const hasil = document.getElementById("hasil");
       document.getElementById("pesanHasil").innerHTML =
-        `<b>Terima kasih, ${nama}!</b><br>Pesanan ${paket} (${jumlah} porsi) untuk tanggal ${tanggal} telah kami terima. Tim kami akan menghubungi Anda via WhatsApp.`;
+        `<b>Terima kasih, ${nama}!</b><br>Pesanan ${paket} (${jumlah} porsi) untuk tanggal ${tanggal} telah kami terima dan otomatis tercatat di sistem. Tim kami akan menghubungi Anda via WhatsApp.`;
 
       hasil.classList.remove("hidden");
       this.reset();
