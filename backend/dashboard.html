@@ -88,7 +88,7 @@
           <div class="col-lg-3 col-6">
             <div class="small-box bg-primary">
               <div class="inner">
-                <h3>128</h3>
+                <h3 id="totalPesanan">0</h3>
                 <p>Total Pesanan</p>
               </div>
               <div class="icon"><i class="fas fa-shopping-bag"></i></div>
@@ -108,7 +108,7 @@
           <div class="col-lg-3 col-6">
             <div class="small-box bg-warning">
               <div class="inner">
-                <h3>56</h3>
+                <h3 id="totalPelanggan">0</h3>
                 <p>Pelanggan</p>
               </div>
               <div class="icon"><i class="fas fa-users"></i></div>
@@ -118,7 +118,7 @@
           <div class="col-lg-3 col-6">
             <div class="small-box bg-danger">
               <div class="inner">
-                <h3>7</h3>
+                <h3 id="pesananBaru">0</h3>
                 <p>Pesanan Baru</p>
               </div>
               <div class="icon"><i class="fas fa-bell"></i></div>
@@ -139,11 +139,7 @@
                   <th>#</th><th>Nama</th><th>Paket</th><th>Jumlah</th><th>Tanggal</th><th>Status</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr><td>1</td><td>Budi Santoso</td><td>Nasi Box</td><td>50</td><td>2025-01-10</td><td><span class="badge badge-success">Selesai</span></td></tr>
-                <tr><td>2</td><td>Sari Dewi</td><td>Prasmanan</td><td>100</td><td>2025-01-12</td><td><span class="badge badge-warning">Proses</span></td></tr>
-                <tr><td>3</td><td>Andi Wijaya</td><td>Snack Box</td><td>30</td><td>2025-01-15</td><td><span class="badge badge-secondary">Pending</span></td></tr>
-              </tbody>
+              <tbody id="recentOrdersTable"></tbody>
             </table>
           </div>
         </div>
@@ -159,5 +155,47 @@
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+<script>
+  const defaultPesanan = [
+    { nama: "Budi Santoso", paket: "Nasi Box", jumlah: 50, tanggal: "2025-01-10", status: "Selesai" },
+    { nama: "Sari Dewi", paket: "Prasmanan", jumlah: 100, tanggal: "2025-01-12", status: "Proses" },
+    { nama: "Andi Wijaya", paket: "Snack Box", jumlah: 30, tanggal: "2025-01-15", status: "Pending" },
+  ];
+  const defaultPelanggan = [
+    { nama: "Budi Santoso", wa: "081234567890", alamat: "Jl. Merdeka No. 10, Jakarta" },
+    { nama: "Sari Dewi", wa: "082345678901", alamat: "Jl. Melati No. 5, Depok" },
+    { nama: "Andi Wijaya", wa: "083456789012", alamat: "Jl. Mawar No. 8, Bogor" },
+  ];
+
+  function getBadge(status) {
+    if (status === "Selesai") return '<span class="badge badge-success">Selesai</span>';
+    if (status === "Proses") return '<span class="badge badge-warning">Proses</span>';
+    return '<span class="badge badge-secondary">Pending</span>';
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const pesananList = JSON.parse(localStorage.getItem("pesananData")) || defaultPesanan;
+    const pelangganList = JSON.parse(localStorage.getItem("pelangganData")) || defaultPelanggan;
+
+    document.getElementById("totalPesanan").textContent = pesananList.length;
+    document.getElementById("totalPelanggan").textContent = pelangganList.length;
+    document.getElementById("pesananBaru").textContent = pesananList.filter(p => p.status === "Pending").length;
+
+    const tbody = document.getElementById("recentOrdersTable");
+    tbody.innerHTML = "";
+    // Tampilkan pesanan terbaru di paling atas
+    [...pesananList].reverse().forEach((p, i) => {
+      tbody.innerHTML += `
+        <tr>
+          <td>${i + 1}</td>
+          <td>${p.nama}</td>
+          <td>${p.paket}</td>
+          <td>${p.jumlah}</td>
+          <td>${p.tanggal}</td>
+          <td>${getBadge(p.status)}</td>
+        </tr>`;
+    });
+  });
+</script>
 </body>
 </html>
