@@ -38,16 +38,21 @@
   </div>
 
   <script>
+    // Event saat form login disubmit
     document.getElementById("loginForm").addEventListener("submit", function(e) {
+      // Mencegah halaman reload saat tombol login diklik
       e.preventDefault();
+      // Ambil nilai username dan password dari input
       const user = document.getElementById("username").value;
       const pass = document.getElementById("password").value;
       const err = document.getElementById("error");
 
-      // Akun Hardcoded
+      // Validasi akun admin sederhana (hardcoded)
       if (user === "admin" && pass === "admin123") {
+        // Jika cocok, arahkan ke halaman dashboard admin
         window.location.href = "../backend/dashboard.html";
       } else {
+        // Jika salah, tampilkan pesan error
         err.innerHTML = "❌ Username atau password salah!<br><small class='text-gray-500'>(Gunakan: admin / admin123)</small>";
         err.classList.remove("hidden");
       }

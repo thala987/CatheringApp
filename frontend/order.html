@@ -72,19 +72,25 @@
   </section>
 
   <script>
+    // Data awal pesanan (dipakai jika localStorage masih kosong)
     const defaultPesanan = [
       { nama: "Budi Santoso", paket: "Nasi Box", jumlah: 50, tanggal: "2025-01-10", status: "Selesai" },
       { nama: "Sari Dewi", paket: "Prasmanan", jumlah: 100, tanggal: "2025-01-12", status: "Proses" },
       { nama: "Andi Wijaya", paket: "Snack Box", jumlah: 30, tanggal: "2025-01-15", status: "Pending" },
     ];
+    // Data awal pelanggan (dipakai jika localStorage masih kosong)
     const defaultPelanggan = [
       { nama: "Budi Santoso", wa: "081234567890", alamat: "Jl. Merdeka No. 10, Jakarta" },
       { nama: "Sari Dewi", wa: "082345678901", alamat: "Jl. Melati No. 5, Depok" },
       { nama: "Andi Wijaya", wa: "083456789012", alamat: "Jl. Mawar No. 8, Bogor" },
     ];
 
+    // Event saat form pemesanan dikirim (submit)
     document.getElementById("orderForm").addEventListener("submit", function(e) {
+      // Mencegah halaman reload otomatis saat form disubmit
       e.preventDefault();
+
+      // Mengambil nilai dari setiap input form dan menghapus spasi berlebih (.trim)
       const nama = document.getElementById("nama").value.trim();
       const wa = document.getElementById("wa").value.trim();
       const paket = document.getElementById("paket").value;
@@ -92,12 +98,12 @@
       const tanggal = document.getElementById("tanggal").value;
       const alamat = document.getElementById("alamat").value.trim();
 
-      // Simpan ke data pesanan (localStorage)
+      // Ambil daftar pesanan dari localStorage, lalu tambahkan pesanan baru dengan status "Pending"
       const pesananList = JSON.parse(localStorage.getItem("pesananData")) || defaultPesanan;
       pesananList.push({ nama, paket, jumlah, tanggal, status: "Pending" });
       localStorage.setItem("pesananData", JSON.stringify(pesananList));
 
-      // Simpan ke data pelanggan jika belum ada (berdasarkan No. WhatsApp)
+      // Cek apakah pelanggan sudah terdaftar berdasarkan No. WhatsApp agar tidak duplikat
       const pelangganList = JSON.parse(localStorage.getItem("pelangganData")) || defaultPelanggan;
       const sudahAda = pelangganList.some(p => p.wa === wa);
       if (!sudahAda) {
@@ -105,12 +111,15 @@
         localStorage.setItem("pelangganData", JSON.stringify(pelangganList));
       }
 
+      // Tampilkan pesan konfirmasi sukses kepada pelanggan
       const hasil = document.getElementById("hasil");
       document.getElementById("pesanHasil").innerHTML =
         `<b>Terima kasih, ${nama}!</b><br>Pesanan ${paket} (${jumlah} porsi) untuk tanggal ${tanggal} telah kami terima dan otomatis tercatat di sistem. Tim kami akan menghubungi Anda via WhatsApp.`;
 
       hasil.classList.remove("hidden");
+      // Kosongkan kembali form setelah berhasil dikirim
       this.reset();
+      // Scroll halus ke bawah agar pesan konfirmasi terlihat
       window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
     });
   </script>
