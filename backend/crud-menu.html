@@ -137,16 +137,19 @@
 <script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
 <script src="js/admin.js"></script>
 <script>
+  // Data awal daftar menu catering
   let menuData = [
     { nama: "Nasi Box Ayam Bakar", kategori: "Nasi Box", harga: 25000 },
     { nama: "Prasmanan 6 Menu", kategori: "Prasmanan", harga: 75000 },
     { nama: "Snack Box Premium", kategori: "Snack Box", harga: 15000 },
   ];
+  // Helper untuk membuka/menutup modal Bootstrap 4 (AdminLTE)
   const menuModal = {
     show: () => $("#menuModal").modal("show"),
     hide: () => $("#menuModal").modal("hide")
   };
 
+  // Menampilkan seluruh data menu ke dalam tabel HTML
   function renderMenu() {
     const tbody = document.getElementById("menuTable");
     tbody.innerHTML = "";
@@ -165,12 +168,14 @@
     });
   }
 
+  // Membuka modal kosong untuk menambah menu baru
   function openForm() {
     document.getElementById("menuForm").reset();
     document.getElementById("editIndex").value = "";
     menuModal.show();
   }
 
+  // Mengisi modal dengan data menu yang dipilih untuk diedit
   function editMenu(index) {
     const m = menuData[index];
     document.getElementById("namaMenu").value = m.nama;
@@ -180,6 +185,7 @@
     menuModal.show();
   }
 
+  // Menyimpan data menu baru atau hasil editan ke array
   function saveMenu() {
     const nama = document.getElementById("namaMenu").value.trim();
     const kategori = document.getElementById("kategoriMenu").value;
@@ -197,6 +203,7 @@
     menuModal.hide();
   }
 
+  // Menghapus data menu setelah konfirmasi
   function deleteMenu(index) {
     if (confirmDelete("Hapus menu ini?")) {
       menuData.splice(index, 1);
@@ -204,6 +211,7 @@
     }
   }
 
+  // Jalankan render tabel & fitur pencarian saat halaman selesai dimuat
   document.addEventListener("DOMContentLoaded", () => {
     renderMenu();
     setupSearch("searchMenu", "tabelMenu");

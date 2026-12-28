@@ -149,13 +149,16 @@
 <script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
 <script src="js/admin.js"></script>
 <script>
+  // Data bawaan pesanan jika localStorage masih kosong
   const defaultPesanan = [
     { nama: "Budi Santoso", paket: "Nasi Box", jumlah: 50, tanggal: "2025-01-10", status: "Selesai" },
     { nama: "Sari Dewi", paket: "Prasmanan", jumlah: 100, tanggal: "2025-01-12", status: "Proses" },
     { nama: "Andi Wijaya", paket: "Snack Box", jumlah: 30, tanggal: "2025-01-15", status: "Pending" },
   ];
+  // Ambil data pesanan dari localStorage
   let pesananData = JSON.parse(localStorage.getItem("pesananData")) || defaultPesanan;
 
+  // Simpan perubahan data pesanan ke localStorage agar sinkron dengan Dashboard & Order
   function syncPesanan() {
     localStorage.setItem("pesananData", JSON.stringify(pesananData));
   }

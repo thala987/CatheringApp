@@ -133,13 +133,16 @@
 <script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
 <script src="js/admin.js"></script>
 <script>
+  // Data bawaan pelanggan jika localStorage masih kosong
   const defaultPelanggan = [
     { nama: "Budi Santoso", wa: "081234567890", alamat: "Jl. Merdeka No. 10, Jakarta" },
     { nama: "Sari Dewi", wa: "082345678901", alamat: "Jl. Melati No. 5, Depok" },
     { nama: "Andi Wijaya", wa: "083456789012", alamat: "Jl. Mawar No. 8, Bogor" },
   ];
+  // Ambil data pelanggan dari localStorage
   let pelangganData = JSON.parse(localStorage.getItem("pelangganData")) || defaultPelanggan;
 
+  // Simpan perubahan data pelanggan ke localStorage agar sinkron dengan Dashboard & Order
   function syncPelanggan() {
     localStorage.setItem("pelangganData", JSON.stringify(pelangganData));
   }
