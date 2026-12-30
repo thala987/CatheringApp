@@ -71,6 +71,41 @@
     </div>
   </section>
 
+  <!-- MODAL KONFIRMASI PESANAN -->
+  <div id="confirmModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6">
+      <h3 class="text-xl font-bold text-gray-800">Konfirmasi Pesanan</h3>
+      <p class="text-sm text-gray-500 mt-1 mb-4">Periksa kembali detail pesanan Anda sebelum mengirim.</p>
+
+      <div class="space-y-2 text-sm border-t border-b border-gray-200 py-4">
+        <div class="flex justify-between"><span class="font-semibold text-gray-700">Nama Lengkap</span><span id="cNama" class="text-gray-800 text-right"></span></div>
+        <div class="flex justify-between"><span class="font-semibold text-gray-700">No. WhatsApp</span><span id="cWa" class="text-gray-800 text-right"></span></div>
+        <div class="flex justify-between"><span class="font-semibold text-gray-700">Jenis Paket</span><span id="cPaket" class="text-gray-800 text-right"></span></div>
+        <div class="flex justify-between"><span class="font-semibold text-gray-700">Jumlah Porsi</span><span id="cJumlah" class="text-gray-800 text-right"></span></div>
+        <div class="flex justify-between"><span class="font-semibold text-gray-700">Tanggal Acara</span><span id="cTanggal" class="text-gray-800 text-right"></span></div>
+        <div class="flex justify-between gap-4"><span class="font-semibold text-gray-700">Alamat Pengiriman</span><span id="cAlamat" class="text-gray-800 text-right"></span></div>
+        <div class="flex justify-between pt-2 border-t border-gray-100"><span class="font-bold text-gray-800">Total Harga</span><span id="cTotal" class="font-bold text-orange-600 text-right"></span></div>
+      </div>
+
+      <div class="flex justify-end space-x-3 mt-5">
+        <button type="button" id="btnKembali" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-100">Kembali</button>
+        <button type="button" id="btnKonfirmasi" class="px-4 py-2 rounded-lg bg-orange-600 text-white font-bold hover:bg-orange-700">Konfirmasi Pesanan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PESANAN BERHASIL -->
+  <div id="successModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 text-center">
+      <div class="w-12 h-12 rounded-full bg-green-100 text-green-600 flex items-center justify-center mx-auto mb-3 text-2xl font-bold">✓</div>
+      <h3 class="text-xl font-bold text-gray-800">Pesanan Berhasil!</h3>
+      <p class="text-sm text-gray-500 mt-1 mb-4">Pesanan Anda berhasil dikirim dan diterima oleh CateringKu.</p>
+      <p class="text-sm font-bold text-gray-800">Nomor Pesanan: <span id="nomorPesanan">CK-2026-001</span></p>
+      <p class="text-xs text-gray-500 mt-1 mb-5">Status: Menunggu diproses oleh admin</p>
+      <a href="index.html" class="inline-block px-6 py-2.5 rounded-lg bg-orange-600 text-white font-bold hover:bg-orange-700">Kembali ke Beranda</a>
+    </div>
+  </div>
+
   <script>
     // Data awal pesanan (dipakai jika localStorage masih kosong)
     const defaultPesanan = [
@@ -85,18 +120,51 @@
       { nama: "Andi Wijaya", wa: "083456789012", alamat: "Jl. Mawar No. 8, Bogor" },
     ];
 
-    // Event saat form pemesanan dikirim (submit)
+    // Daftar harga per paket untuk menghitung total harga otomatis
+    const hargaPaket = {
+      "Nasi Box": 25000,
+      "Prasmanan": 75000,
+      "Snack Box": 15000
+    };
+    let pendingOrder = null;
+
+    // Event saat form pemesanan dikirim (submit) -> tampilkan modal konfirmasi
     document.getElementById("orderForm").addEventListener("submit", function(e) {
-      // Mencegah halaman reload otomatis saat form disubmit
       e.preventDefault();
 
-      // Mengambil nilai dari setiap input form dan menghapus spasi berlebih (.trim)
       const nama = document.getElementById("nama").value.trim();
       const wa = document.getElementById("wa").value.trim();
       const paket = document.getElementById("paket").value;
       const jumlah = parseInt(document.getElementById("jumlah").value);
       const tanggal = document.getElementById("tanggal").value;
       const alamat = document.getElementById("alamat").value.trim();
+      const total = (hargaPaket[paket] || 0) * jumlah;
+
+      // Simpan sementara data pesanan yang akan dikonfirmasi
+      pendingOrder = { nama, wa, paket, jumlah, tanggal, alamat, total };
+
+      // Isi detail ke dalam modal konfirmasi
+      document.getElementById("cNama").textContent = nama;
+      document.getElementById("cWa").textContent = wa;
+      document.getElementById("cPaket").textContent = `${paket} (Rp ${(hargaPaket[paket] || 0).toLocaleString("id-ID")})`;
+      document.getElementById("cJumlah").textContent = `${jumlah} porsi`;
+      document.getElementById("cTanggal").textContent = tanggal;
+      document.getElementById("cAlamat").textContent = alamat;
+      document.getElementById("cTotal").textContent = `Rp ${total.toLocaleString("id-ID")}`;
+
+      // Tampilkan modal konfirmasi
+      document.getElementById("confirmModal").classList.remove("hidden");
+    });
+
+    // Tombol Kembali: tutup modal agar pengguna bisa mengedit form
+    document.getElementById("btnKembali").addEventListener("click", function() {
+      document.getElementById("confirmModal").classList.add("hidden");
+    });
+
+    // Tombol Konfirmasi Pesanan: simpan ke localStorage & tampilkan pesan sukses
+    document.getElementById("btnKonfirmasi").addEventListener("click", function() {
+      if (!pendingOrder) return;
+      const { nama, wa, paket, jumlah, tanggal, alamat } = pendingOrder;
 
       // Ambil daftar pesanan dari localStorage, lalu tambahkan pesanan baru dengan status "Pending"
       const pesananList = JSON.parse(localStorage.getItem("pesananData")) || defaultPesanan;
@@ -111,16 +179,12 @@
         localStorage.setItem("pelangganData", JSON.stringify(pelangganList));
       }
 
-      // Tampilkan pesan konfirmasi sukses kepada pelanggan
-      const hasil = document.getElementById("hasil");
-      document.getElementById("pesanHasil").innerHTML =
-        `<b>Terima kasih, ${nama}!</b><br>Pesanan ${paket} (${jumlah} porsi) untuk tanggal ${tanggal} telah kami terima dan otomatis tercatat di sistem. Tim kami akan menghubungi Anda via WhatsApp.`;
-
-      hasil.classList.remove("hidden");
-      // Kosongkan kembali form setelah berhasil dikirim
-      this.reset();
-      // Scroll halus ke bawah agar pesan konfirmasi terlihat
-      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+      // Tutup modal konfirmasi, reset form, lalu tampilkan modal Pesanan Berhasil
+      document.getElementById("confirmModal").classList.add("hidden");
+      document.getElementById("nomorPesanan").textContent = `CK-2026-${String(pesananList.length).padStart(3, "0")}`;
+      document.getElementById("successModal").classList.remove("hidden");
+      document.getElementById("orderForm").reset();
+      pendingOrder = null;
     });
   </script>
 </body>
